@@ -95,9 +95,21 @@ class Permission
             'section' => 'Inventario',
             'default_roles' => ['Admin', 'SuperAdmin'],
         ],
+        'inventory-count' => [
+            'label' => 'Hoja de Conteo',
+            'section' => 'Inventario',
+            'default_roles' => ['Admin', 'SuperAdmin'],
+        ],
         'core-admin' => [
             'label' => 'Administración Central',
             'section' => 'Inventario',
+            'default_roles' => ['Admin', 'SuperAdmin'],
+        ],
+
+        // Reportes
+        'reports-profit' => [
+            'label' => 'Reporte de Utilidad',
+            'section' => 'Reportes',
             'default_roles' => ['Admin', 'SuperAdmin'],
         ],
 

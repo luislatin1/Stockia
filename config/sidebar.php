@@ -214,12 +214,33 @@ return [
                     'can' => 'inventory-estantes',
                 ],
                 [
+                    'icon' => '📝',
+                    'label' => 'Hoja de conteo',
+                    'route' => 'inventory.count-sheet',
+                    'active' => ['inventory.count-sheet*'],
+                    'roles' => ['Admin', 'SuperAdmin'],
+                    'can' => 'inventory-count',
+                ],
+                [
                     'icon' => '🛠',
                     'label' => 'Administracion Central',
                     'route' => 'core.admin.index',
                     'active' => ['core.admin.*'],
                     'if_route' => 'core.admin.index',
                     'can' => 'core-admin',
+                ],
+            ],
+        ],
+        [
+            'label' => 'Reportes',
+            'items' => [
+                [
+                    'icon' => '📈',
+                    'label' => 'Utilidad',
+                    'route' => 'reports.profit',
+                    'active' => ['reports.profit*'],
+                    'roles' => ['Admin', 'SuperAdmin'],
+                    'can' => 'reports-profit',
                 ],
             ],
         ],

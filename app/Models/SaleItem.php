@@ -13,6 +13,7 @@ protected $fillable = [
     'quantity',
     'price',
     'precio_unitario',
+    'costo_unitario',
     'descuento',
     'monto_gravado',
     'monto_exento',
@@ -38,6 +39,25 @@ protected $casts = [
 
 protected static function booted(): void
 {
+    // Costo del producto en la bodega de la venta, congelado al crear la línea (reporte de utilidad).
+    static::creating(function (self $item) {
+        if ($item->costo_unitario !== null || ! $item->sale_id || ! $item->product_id) {
+            return;
+        }
+
+        $bodega = \Illuminate\Support\Facades\DB::table('sales')->where('id', $item->sale_id)->value('warehouse_id');
+        if (! $bodega) {
+            return;
+        }
+
+        $costo = \Illuminate\Support\Facades\DB::table('product_warehouse')
+            ->where('product_id', $item->product_id)->where('warehouse_id', $bodega)->value('cost');
+
+        if ($costo !== null) {
+            $item->costo_unitario = $costo;
+        }
+    });
+
     static::created(function (self $item) {
         if (! Module::isEnabled('sales')) {
             return;

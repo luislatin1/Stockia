@@ -3,7 +3,9 @@
 use App\Http\Controllers\AccountsPayableController;
 use App\Http\Controllers\AccountsReceivableController;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\InventoryCountController;
 use App\Http\Controllers\InventoryMovementController;
+use App\Http\Controllers\ProfitReportController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProviderController;
 use App\Http\Controllers\PurchaseController;
@@ -151,6 +153,19 @@ Route::middleware(['auth'])->group(function () {
                 ->name('users.permissions.edit');
             Route::patch('users/{user}/permissions', [UserPermissionController::class, 'update'])
                 ->name('users.permissions.update');
+        });
+
+        Route::middleware(['role:Admin,SuperAdmin'])->group(function () {
+            Route::middleware(['can:inventory-count'])->group(function () {
+                Route::get('/inventory/count-sheet', [InventoryCountController::class, 'index'])->name('inventory.count-sheet');
+                Route::get('/inventory/count-sheet/pdf', [InventoryCountController::class, 'pdf'])->name('inventory.count-sheet.pdf');
+                Route::get('/inventory/count-sheet/csv', [InventoryCountController::class, 'csv'])->name('inventory.count-sheet.csv');
+            });
+
+            Route::middleware(['can:reports-profit'])->group(function () {
+                Route::get('/reports/profit', [ProfitReportController::class, 'index'])->name('reports.profit');
+                Route::get('/reports/profit/export', [ProfitReportController::class, 'export'])->name('reports.profit.export');
+            });
         });
 
         Route::get('/inventory-movements', [InventoryMovementController::class, 'index'])
